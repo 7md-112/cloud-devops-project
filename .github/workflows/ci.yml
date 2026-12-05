@@ -21,11 +21,11 @@ jobs:
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
+          pip install pytest
 
       - name: Run tests
         run: |
-          pip install pytest
-          pytest
+          python -m pytest tests/
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
@@ -39,4 +39,4 @@ jobs:
           context: .
           push: true
           tags: |
-            YOUR_DOCKERHUB_USERNAME/cloud-devops-app:latest
+           hamad11222/cloud-devops-app:latest
